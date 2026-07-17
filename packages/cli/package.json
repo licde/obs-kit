@@ -1,0 +1,24 @@
+{
+  "name": "@obs/cli",
+  "version": "1.0.0",
+  "description": "Scaffold obs.config.json and bootstrap templates",
+  "bin": {
+    "obs-init": "./src/init.ts",
+    "obs": "./src/cli.ts"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com:licde/obs-kit.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/licde/obs-kit#readme",
+  "scripts": {
+    "init": "tsx src/init.ts",
+    "build": "echo ok",
+    "lint": "echo ok"
+  },
+  "dependencies": {
+    "tsx": "^4.19.0"
+  }
+}

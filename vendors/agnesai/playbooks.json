@@ -1,0 +1,41 @@
+[
+  {
+    "id": "pb_agnes_rate_limit",
+    "errorCategory": "rate_limit",
+    "conclusion": "Agnes rate limit (429) on generations or video APIs",
+    "suggestions": [
+      "Wait and retry with backoff",
+      "Reduce concurrent /images/generations or /videos calls",
+      "Check account quota on the vendor dashboard"
+    ],
+    "confidence": 0.95
+  },
+  {
+    "id": "pb_agnes_local_ref_image",
+    "messageIncludes": ["localhost", "127.0.0.1"],
+    "conclusion": "Reference image URL is not publicly reachable",
+    "suggestions": [
+      "AgnesImageRequest.extra_body.image must be public HTTPS URIs",
+      "Upload the asset to object storage before calling /images/generations"
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "pb_agnes_poll_timeout",
+    "errorCategory": "timeout",
+    "conclusion": "Video task poll timed out",
+    "suggestions": [
+      "Use GET /videos/{taskId} for task_id mode",
+      "Or GET /agnesapi?video_id=... for video_id mode",
+      "Increase poll timeout for long-running jobs"
+    ],
+    "confidence": 0.85
+  },
+  {
+    "id": "pb_agnes_auth",
+    "errorCategory": "auth",
+    "conclusion": "Agnes API key invalid",
+    "suggestions": ["Check Bearer token for https://apihub.agnes-ai.com/v1", "Regenerate vendor API key"],
+    "confidence": 0.9
+  }
+]

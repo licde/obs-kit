@@ -1,0 +1,13 @@
+node_modules/
+**/dist/
+data/
+*.sqlite
+*.sqlite-*
+.DS_Store
+.env
+.env.*
+!.env.obs.example
+_ref/
+apps/console/_src.html
+apps/console/index.html.raw
+yarn-error.log

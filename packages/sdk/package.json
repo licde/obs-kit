@@ -1,0 +1,31 @@
+{
+  "name": "@obs/sdk",
+  "version": "1.0.0",
+  "description": "Structured observability SDK: logging, tracing, diagnosis, recommendations",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com:licde/obs-kit.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/licde/obs-kit#readme",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/**/*.test.ts",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./express": "./src/adapters/express.ts",
+    "./ai-sdk": "./src/adapters/ai-sdk.ts",
+    "./presets": "./src/presets.ts",
+    "./testing": "./src/testing/mock.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

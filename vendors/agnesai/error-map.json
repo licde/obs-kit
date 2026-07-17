@@ -1,0 +1,13 @@
+{
+  "401": "auth",
+  "403": "auth",
+  "429": "rate_limit",
+  "502": "provider_down",
+  "503": "provider_down",
+  "504": "provider_down",
+  "msg:localhost": "invalid_request",
+  "msg:127.0.0.1": "invalid_request",
+  "msg:quota": "quota_exceeded",
+  "msg:content": "content_filter",
+  "msg:timeout": "timeout"
+}

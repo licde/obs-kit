@@ -1,0 +1,90 @@
+openapi: 3.1.0
+info:
+  title: Agnes AI Vendor API (diagnosis reference)
+  version: "1.0"
+  description: External vendor contract used by obs-kit playbooks. Not served by @obs/hub.
+servers:
+  - url: https://apihub.agnes-ai.com/v1
+paths:
+  /images/generations:
+    post:
+      summary: Image generation
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgnesImageRequest"
+      responses:
+        "200": { description: OK }
+        "401": { description: Invalid API key }
+        "429": { description: Rate limited }
+  /videos:
+    post:
+      summary: Create video task
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgnesVideoCreateRequest"
+      responses:
+        "200": { description: Returns video_id or task_id }
+  /videos/{taskId}:
+    get:
+      summary: Poll video by task_id
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Task status }
+  /agnesapi:
+    get:
+      summary: Poll video by video_id
+      servers: [{ url: https://apihub.agnes-ai.com }]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: video_id
+          in: query
+          required: true
+          schema: { type: string }
+        - name: model_name
+          in: query
+          schema: { type: string, example: agnes-video-v2.0 }
+      responses:
+        "200": { description: Status and video URL }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    AgnesImageRequest:
+      type: object
+      required: [model, prompt, size]
+      properties:
+        model: { type: string, example: agnes-image-2.1-flash }
+        prompt: { type: string }
+        size: { type: string, example: "1024x576" }
+        extra_body:
+          type: object
+          properties:
+            response_format: { type: string, enum: [url, b64_json] }
+            image:
+              type: array
+              items: { type: string, format: uri }
+              description: Publicly reachable reference image URLs
+    AgnesVideoCreateRequest:
+      type: object
+      required: [model, prompt, width, height, num_frames, frame_rate]
+      properties:
+        model: { type: string, example: agnes-video-v2.0 }
+        prompt: { type: string }
+        width: { type: integer }
+        height: { type: integer }
+        num_frames: { type: integer }
+        frame_rate: { type: integer, example: 24 }
+        image: { type: string, description: Public reference image URL }

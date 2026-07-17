@@ -1,0 +1,9 @@
+[
+  {
+    "id": "pb_vendor_auth",
+    "errorCategory": "auth",
+    "conclusion": "Vendor rejected credentials",
+    "suggestions": ["Rotate or reconfigure the vendor API key", "Confirm the key scope matches this endpoint"],
+    "confidence": 0.9
+  }
+]

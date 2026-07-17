@@ -1,0 +1,26 @@
+{
+  "name": "obs-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neutral observability kit: SDK, browser reporter, CLI, and standalone event hub",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com:licde/obs-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/licde/obs-kit/issues"
+  },
+  "homepage": "https://github.com/licde/obs-kit#readme",
+  "scripts": {
+    "install:all": "npm install --prefix packages/sdk && npm install --prefix packages/hub && npm install --prefix packages/cli",
+    "test": "npm test --prefix packages/sdk",
+    "hub": "npm start --prefix packages/hub",
+    "hub:dev": "npm run dev --prefix packages/hub",
+    "obs:init": "npm run init --prefix packages/cli",
+    "lint": "npm run lint --prefix packages/sdk && npm run lint --prefix packages/hub"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

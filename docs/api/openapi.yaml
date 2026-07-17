@@ -1,0 +1,138 @@
+openapi: 3.1.0
+info:
+  title: Obs Hub API
+  version: 1.0.0
+  description: Standalone observability event hub (`@obs/hub`). Vendor OpenAPI lives under `vendors/`.
+servers:
+  - url: http://localhost:4319
+    description: Local hub
+tags:
+  - name: events
+    description: Ingest, query, diagnose
+paths:
+  /v1/health:
+    get:
+      summary: Liveness + backpressure metrics
+      responses:
+        "200":
+          description: OK
+  /v1/ready:
+    get:
+      summary: Readiness (SQLite writable)
+      responses:
+        "200":
+          description: Ready
+        "503":
+          description: Not ready
+  /v1/ingest:
+    post:
+      summary: Ingest one event
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LogIngestRequest"
+      responses:
+        "200":
+          description: Accepted
+  /v1/ingest/batch:
+    post:
+      summary: Batch ingest (idempotent via eventId)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [events]
+              properties:
+                events:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/LogIngestRequest"
+      responses:
+        "200":
+          description: Accepted counts
+  /v1/query:
+    post:
+      summary: Query events (payload omitted by default)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LogQueryRequest"
+      responses:
+        "200":
+          description: Page of events
+  /v1/trace/{traceId}:
+    get:
+      summary: Trace events + diagnosis
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: traceId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Trace detail
+  /v1/diagnose:
+    post:
+      summary: Playbook diagnosis
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [traceId]
+              properties:
+                traceId: { type: string }
+      responses:
+        "200":
+          description: Diagnosis
+  /v1/vendors:
+    get:
+      summary: List vendor knowledge packs
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Pack metadata
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: OBS_API_KEY when OBS_AUTH=apikey (dev default OBS_AUTH=none)
+  schemas:
+    LogIngestRequest:
+      type: object
+      required: [level, category, message]
+      properties:
+        eventId: { type: string }
+        level: { type: string, enum: [trace, debug, info, warn, error, fatal] }
+        category: { type: string, enum: [http, ai_call, vendor, system, task, client, audit] }
+        message: { type: string }
+        traceId: { type: string }
+        vendorId: { type: string }
+        model: { type: string }
+        appId: { type: string }
+        payload: { type: object }
+        refs: { type: object, additionalProperties: true }
+    LogQueryRequest:
+      type: object
+      properties:
+        level: { type: string }
+        category: { type: string }
+        vendorId: { type: string }
+        appId: { type: string }
+        traceId: { type: string }
+        keyword: { type: string }
+        from: { type: integer }
+        to: { type: integer }
+        limit: { type: integer, default: 50 }
+        offset: { type: integer }
+        includePayload: { type: boolean, default: false }

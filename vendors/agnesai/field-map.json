@@ -1,0 +1,12 @@
+{
+  "endpoints": ["/images/generations", "/videos", "/videos/{taskId}", "/agnesapi"],
+  "payloadFields": {
+    "endpoint": "Failed Agnes path",
+    "status": "HTTP status",
+    "model": "e.g. agnes-image-2.1-flash / agnes-video-v2.0"
+  },
+  "notes": [
+    "Image refs: AgnesImageRequest.extra_body.image must be public URIs",
+    "Video poll: task_id → /videos/{taskId}; video_id → /agnesapi?video_id="
+  ]
+}

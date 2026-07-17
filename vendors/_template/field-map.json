@@ -1,0 +1,8 @@
+{
+  "endpoints": ["/example"],
+  "payloadFields": {
+    "endpoint": "HTTP path that failed",
+    "status": "HTTP status code",
+    "operationId": "OpenAPI operationId if known"
+  }
+}

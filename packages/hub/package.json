@@ -1,0 +1,36 @@
+{
+  "name": "@obs/hub",
+  "version": "1.0.0",
+  "description": "Standalone observability event hub (SQLite + REST /v1 + console)",
+  "main": "src/index.ts",
+  "bin": {
+    "obs-hub": "./src/index.ts"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com:licde/obs-kit.git",
+    "directory": "packages/hub"
+  },
+  "homepage": "https://github.com/licde/obs-kit#readme",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

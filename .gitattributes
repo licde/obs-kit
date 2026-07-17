@@ -1,0 +1,16 @@
+# Normalize line endings; keep source as UTF-8 in editors (.editorconfig).
+* text=auto eol=lf
+
+*.md   text
+*.yaml text
+*.yml  text
+*.json text
+*.ts   text
+*.js   text
+*.py   text
+*.go   text
+*.html text
+
+*.png  binary
+*.jpg  binary
+*.sqlite binary
